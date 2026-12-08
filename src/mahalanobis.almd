@@ -25,8 +25,8 @@ fn mahalanobis_diag_rows(a: Matrix, b: Matrix, v: Matrix) -> Matrix = {
     var s = 0.0
     var j = 0
     while j < d {
-      let diff = list.get(ai, j) ?? 0.0 - list.get(bi, j) ?? 0.0
-      s = s + diff * diff / (list.get(vi, j) ?? 0.0 + 0.000000000001)
+      let diff = (list.get(ai, j) ?? 0.0) - (list.get(bi, j) ?? 0.0)
+      s = s + diff * diff / ((list.get(vi, j) ?? 0.0) + 0.000000000001)
       j = j + 1
     }
     out = out + [[math.sqrt(s)]]

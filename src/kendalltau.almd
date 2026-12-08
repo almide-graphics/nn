@@ -24,7 +24,7 @@ fn kendall_tau_rows(a: Matrix, b: Matrix) -> Matrix = {
     while j < d {
       var k = j + 1
       while k < d {
-        let p = (list.get(ai, j) ?? 0.0 - list.get(ai, k) ?? 0.0) * (list.get(bi, j) ?? 0.0 - list.get(bi, k) ?? 0.0)
+        let p = ((list.get(ai, j) ?? 0.0) - (list.get(ai, k) ?? 0.0)) * ((list.get(bi, j) ?? 0.0) - (list.get(bi, k) ?? 0.0))
         s = s + (if p > 0.0 then 1.0 else (if p < 0.0 then 0.0 - 1.0 else 0.0))
         k = k + 1
       }
