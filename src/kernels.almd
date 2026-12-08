@@ -566,7 +566,7 @@ local fn q1p_cell(xi: List[Float], w: Bytes, row_off: Int, blocks: Int) -> Float
   (acc, b) => {
     let bs = row_off + b * 18
     let xb = list.slice(xi, b * 128, b * 128 + 128)
-    acc + q1p_lanes(xb, w, bs + 2, 0, 0.0, 0.0) * bytes.get_f16_le(w, bs) ?? 0.0
+    acc + q1p_lanes(xb, w, bs + 2, 0, 0.0, 0.0) * (bytes.get_f16_le(w, bs) ?? 0.0)
   },
 )
 
@@ -622,7 +622,7 @@ local fn q8_cell(qx: List[(Float, List[Int])], w: Bytes, row_off: Int) -> Float 
   (acc, (b, block)) => {
     let (dx, xq) = block
     let bs = row_off + b * 34
-    let dd = float.from(float32.from(bytes.get_f16_le(w, bs) ?? 0.0 * dx))
+    let dd = float.from(float32.from((bytes.get_f16_le(w, bs) ?? 0.0) * dx))
     acc + dd * float.from(q8_isum(w, bs + 2, xq, 0, 0))
   },
 )

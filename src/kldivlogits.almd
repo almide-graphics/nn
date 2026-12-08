@@ -28,8 +28,8 @@ fn kl_div_logits_rows(a: Matrix, b: Matrix) -> Matrix = {
     var s = 0.0
     var j = 0
     while j < d {
-      let la = list.get(ai, j) ?? 0.0 - lse_a
-      let lb = list.get(bi, j) ?? 0.0 - lse_b
+      let la = (list.get(ai, j) ?? 0.0) - lse_a
+      let lb = (list.get(bi, j) ?? 0.0) - lse_b
       s = s + math.exp(la) * (la - lb)
       j = j + 1
     }

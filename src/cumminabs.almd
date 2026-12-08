@@ -10,7 +10,7 @@ import math
 fn cummin_abs_rows(x: Matrix) -> Matrix = {
   let rx = matrix.to_lists(x)
   let (t, _) = matrix.shape(x)
-  var acc: List[Float] = list.get(rx, 0) ?? [] |> list.map((v) => float.abs(v))
+  var acc: List[Float] = (list.get(rx, 0) ?? []) |> list.map((v) => float.abs(v))
   var out: List[List[Float]] = []
   var i = 0
   while i < t {
